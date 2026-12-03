@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forhåndssalg — Mspa</title>
+  <meta name="robots" content="noindex">
+  <style>
+    @font-face {
+      font-family: Gotham;
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url("https://mspa.no/wp-content/uploads/2025/03/GothamMedium.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: Gotham;
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("https://mspa.no/wp-content/uploads/2025/03/GothamBold.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: Gotham;
+      font-style: normal;
+      font-weight: 900;
+      font-display: swap;
+      src: url("https://mspa.no/wp-content/uploads/2025/03/GothamBlack.ttf") format("truetype");
+    }
+
+    :root {
+      --beige: #ece4e1;
+      --ink: #141414;
+      --shop: #192a3d;
+      --sale: #d0683f;
+      --muted: #5c564f;
+      --s0: #6eb5a7;
+      --s1: #43706f;
+      --s2: #255157;
+      --s3: #74b4b4;
+      --wrap: min(1120px, calc(100% - 80px));
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font-family: Gotham, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    button, a { font-family: inherit; }
+
+    .wrap { width: var(--wrap); margin-inline: auto; }
+
+    .hero {
+      position: relative;
+      min-height: 78vh;
+      display: flex;
+      align-items: flex-end;
+      background: #1a2422;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .hero-media iframe {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100vw;
+      height: 56.25vw;
+      min-width: 177.78vh;
+      min-height: 100%;
+      transform: translate(-50%, -50%);
+      border: 0;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(12, 16, 18, 0.62) 0%, rgba(12, 16, 18, 0.18) 58%, rgba(12, 16, 18, 0.05) 100%),
+        linear-gradient(180deg, rgba(12, 16, 18, 0.05) 40%, rgba(12, 16, 18, 0.45) 100%);
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      padding: 72px 0 68px;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .hero h2 {
+      margin: 0;
+      max-width: 12em;
+      font-size: clamp(40px, 4.8vw, 64px);
+      font-weight: 900;
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+    }
+
+    .hero-sub {
+      max-width: 34em;
+      margin: 18px 0 0;
+      font-size: 18px;
+      line-height: 1.45;
+    }
+
+    .hero .pill { margin-top: 26px; }
+
+    .intro {
+      background: var(--beige);
+      padding: 64px 0 56px;
+    }
+
+    .intro p {
+      max-width: 22em;
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.35;
+    }
+
+    .story { height: 260vh; background: #fff; }
+
+    .story-sticky {
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      background: #fff;
+    }
+
+    .band {
+      background: #fff;
+      padding: 120px 0 8px;
+    }
+
+    .tagrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 0 0 40px;
+    }
+
+    .tag {
+      display: inline-block;
+      margin: 0;
+      padding: 8px 12px;
+      background: #141414;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 2px;
+    }
+
+    .bar {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      height: 54px;
+    }
+
+    .seg {
+      position: relative;
+      flex: 1;
+      border: 0;
+      color: #fff;
+      background: var(--c);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+    }
+
+    .seg:first-child { border-radius: 27px 0 0 27px; }
+
+    .seg .month { white-space: nowrap; }
+
+    .seg:hover .month,
+    .seg:focus-visible .month {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .here {
+      margin: 0;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .peak {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      width: 22px;
+      height: 12px;
+      transform: translateX(-50%);
+      background: var(--c);
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      opacity: 0;
+    }
+
+    .seg.is-current .peak { opacity: 1; }
+
+    .arrow {
+      width: 0;
+      height: 0;
+      border-top: 27px solid transparent;
+      border-bottom: 27px solid transparent;
+      border-left: 16px solid var(--s3);
+    }
+
+    .iconrow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin: 40px 16px 0 0;
+    }
+
+    .ic {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      height: auto;
+      padding: 0 0 4px;
+      border: 0;
+      background: none;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .ic svg,
+    .ic .mark,
+    .ic .word {
+      height: 36px;
+      opacity: 0.38;
+      transform: scale(0.92);
+      transform-origin: center center;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .ic .mark {
+      width: auto;
+      display: block;
+    }
+
+    .ic .word {
+      display: flex;
+      align-items: center;
+      height: 36px;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+
+    .ic span.name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #8a837c;
+    }
+
+    .ic.is-current svg,
+    .ic.is-current .mark,
+    .ic.is-current .word {
+      opacity: 1;
+      transform: scale(1.28);
+    }
+
+    .ic.is-current .name { color: var(--ink); }
+
+    .ic svg {
+      width: 36px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .steps { margin-top: 36px; }
+
+    .step { display: none; max-width: 38em; }
+
+    @media (min-width: 861px) {
+      .step.is-current { display: block; animation: rise 0.4s ease; }
+    }
+
+    .step h3 {
+      margin: 0 0 12px;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .step-kicker { display: none; }
+
+    .step-text {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.4;
+    }
+
+    .step-mark { display: none; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .close {
+      margin-top: 40px;
+      padding: 40px 0;
+      background: var(--beige);
+    }
+
+    .close-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 72px;
+    }
+
+    .sum {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .sum span { font-weight: 500; }
+
+    .fine {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: #3d3834;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 22px 14px;
+      border-radius: 999px;
+      background: #141414;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .close .pill:hover {
+      background: #2a2a2a;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(20, 20, 20, 0.18);
+    }
+
+    .pill-light { background: #fff; color: #141414; }
+
+    .pill:focus-visible,
+    .seg:focus-visible,
+    .ic:focus-visible,
+    .card:focus-visible {
+      outline: 2px solid #141414;
+      outline-offset: 3px;
+    }
+
+    .shop {
+      background: #fff;
+      color: var(--shop);
+      padding: 96px 0 96px;
+    }
+
+    .shop h2 {
+      margin: 0;
+      font-size: clamp(32px, 4vw, 44px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .shop-lead {
+      max-width: 36em;
+      margin: 12px 0 32px;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .card img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      background: #eee;
+    }
+
+    .chip {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 6px 8px;
+      background: var(--s2);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .card h3 {
+      margin: 14px 0 8px;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .price { margin: 0; font-size: 14px; font-weight: 700; }
+
+    .price s {
+      margin-right: 6px;
+      color: #8a97a6;
+      font-weight: 500;
+    }
+
+    .price ins {
+      color: var(--sale);
+      text-decoration: none;
+    }
+
+    .cart {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 3px;
+      background: #00033b;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      :root { --wrap: min(1120px, calc(100% - 40px)); }
+
+      .story { height: auto; }
+
+      .story-sticky {
+        position: static;
+        display: block;
+      }
+
+      .bar,
+      .iconrow { display: none; }
+
+      .band { padding: 32px 0 4px; }
+
+      .tagrow { margin-bottom: 20px; }
+
+      .steps { margin-top: 28px; }
+
+      .step {
+        display: grid;
+        grid-template-columns: 56px 1fr;
+        gap: 8px 14px;
+        max-width: none;
+        padding: 20px 0;
+        border-top: 1px solid rgba(20, 20, 20, 0.1);
+        animation: none;
+      }
+
+      .step-mark {
+        display: flex;
+        grid-row: 1 / span 3;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 2px;
+        color: var(--ink);
+      }
+
+      .step-mark svg,
+      .step-mark .mark {
+        width: 32px;
+        height: 32px;
+        object-fit: contain;
+      }
+
+      .step-mark .word {
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        text-align: center;
+      }
+
+      .step-kicker {
+        display: block;
+        margin: 0;
+        color: var(--c, var(--ink));
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .step h3 {
+        margin: 2px 0 6px;
+        font-size: 22px;
+      }
+
+      .step-text { font-size: 16px; line-height: 1.45; }
+
+      .close {
+        margin-top: 28px;
+        padding: 48px 0 40px;
+      }
+
+      .close-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 28px;
+      }
+
+      .hero { min-height: 88vh; }
+      .hero-sub { font-size: 16px; }
+      .intro { padding: 56px 0 40px; }
+      .intro p { font-size: 18px; }
+    }
+
+    @media (max-width: 620px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .story { height: auto; }
+      .story-sticky { position: static; min-height: 0; display: block; }
+      .step,
+      .step.is-current { display: grid; animation: none; }
+      .ic svg, .ic .mark, .ic .word,
+      .close .pill { transition: none; }
+      .close .pill:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-media">
+      <iframe
+        src="https://player.vimeo.com/video/1135671324?background=1&autoplay=1&loop=1&muted=1&autopause=0"
+        title="Film fra Mspa"
+        allow="autoplay; fullscreen"
+        tabindex="-1"></iframe>
+    </div>
+    <div class="hero-scrim"></div>
+    <div class="wrap hero-copy">
+      <p class="eyebrow">Forhåndssalg</p>
+      <h2>Utsolgt nå – forhåndsbestill i dag</h2>
+      <p class="hero-sub">Neste sending er februar og mars. Betal med Klarna først 30 dager etter at badet er levert.</p>
+    </div>
+  </header>
+
+  <section class="story" id="slik">
+    <div class="story-sticky">
+      <section class="intro">
+        <div class="wrap">
+          <p>Forhåndsbestill ditt drømmebad i dag, velger du Klarna kan du betale først 30 dager etter at du mottar badet.</p>
+        </div>
+      </section>
+      <div class="band">
+        <div class="wrap">
+          <div class="tagrow">
+            <p class="tag">Slik fungerer det:</p>
+            <p class="here">Du er her: desember</p>
+          </div>
+          <div class="bar" role="tablist" aria-label="Slik fungerer forhåndsbestillingen">
+            <button class="seg is-current" role="tab" id="tab-0" aria-selected="true" aria-controls="forklaring" style="--c: var(--s0)" data-i="0">
+              <span class="peak" aria-hidden="true"></span>
+              <span class="month">Desember</span>
+            </button>
+            <button class="seg" role="tab" id="tab-1" aria-selected="false" aria-controls="forklaring" style="--c: var(--s1)" data-i="1">
+              <span class="peak" aria-hidden="true"></span>
+              <span class="month">Januar</span>
+            </button>
+            <button class="seg" role="tab" id="tab-2" aria-selected="false" aria-controls="forklaring" style="--c: var(--s2)" data-i="2">
+              <span class="peak" aria-hidden="true"></span>
+              <span class="month">Feb–mars</span>
+            </button>
+            <button class="seg" role="tab" id="tab-3" aria-selected="false" aria-controls="forklaring" style="--c: var(--s3)" data-i="3">
+              <span class="peak" aria-hidden="true"></span>
+              <span class="month">Betaling</span>
+            </button>
+            <span class="arrow" aria-hidden="true"></span>
+          </div>
+
+          <div class="iconrow">
+            <button class="ic is-current" type="button" data-i="0" tabindex="-1">
+              <span class="word">Klarna.</span>
+              <span class="name">Bestill</span>
+            </button>
+            <button class="ic" type="button" data-i="1" tabindex="-1">
+              <img class="mark" src="timeglass.svg" alt="">
+              <span class="name">Vent</span>
+            </button>
+            <button class="ic" type="button" data-i="2" tabindex="-1">
+              <img class="mark" src="konfetti.svg" alt="">
+              <span class="name">Motta</span>
+            </button>
+            <button class="ic" type="button" data-i="3" tabindex="-1">
+              <img class="mark" src="betaling.svg" alt="">
+              <span class="name">Betal</span>
+            </button>
+          </div>
+
+          <div class="steps" id="forklaring">
+            <article class="step is-current" data-i="0" style="--c: var(--s0)">
+              <div class="step-mark"><span class="word">Klarna.</span></div>
+              <p class="step-kicker">Desember · du er her</p>
+              <h3>Bestill</h3>
+              <p class="step-text">Du bestiller ditt valgte Mspa i dag og gjennomfører bestillingen ved å velge Klarna faktura eller Klarna delbetaling. Du betaler 0 kroner nå, og kjøpesummen blir kun reservert.</p>
+            </article>
+            <article class="step" data-i="1" style="--c: var(--s1)">
+              <div class="step-mark">
+                <img class="mark" src="timeglass.svg" alt="">
+              </div>
+              <p class="step-kicker">Januar</p>
+              <h3>Vent</h3>
+              <p class="step-text">Varene er utsolgt nå. Badet ankommer lageret i februar eller mars og sendes ut til deg med en gang. Du trenger ikke foreta deg noe mens du venter.</p>
+            </article>
+            <article class="step" data-i="2" style="--c: var(--s2)">
+              <div class="step-mark">
+                <img class="mark" src="konfetti.svg" alt="">
+              </div>
+              <p class="step-kicker">Februar – mars</p>
+              <h3>Motta</h3>
+              <p class="step-text">Badet ditt blir sendt så fort det er inne på lager. Du blir ikke belastet før vi har levert boblebadet til deg.</p>
+            </article>
+            <article class="step" data-i="3" style="--c: var(--s3)">
+              <div class="step-mark">
+                <img class="mark" src="betaling.svg" alt="">
+              </div>
+              <p class="step-kicker">30 dager etter levering</p>
+              <h3>Betal</h3>
+              <p class="step-text">Har du valgt Klarna faktura eller Klarna delbetaling, aktiveres kjøpesummen først når boblebadet er levert. Betalingen forfaller 30 dager etter levering, og eventuelle delbetalinger starter da.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="close">
+        <div class="wrap close-row">
+          <div>
+            <p class="sum"><span>Oppsummert:</span> Bestill, vent, motta, betal!</p>
+            <p class="fine">…en trygg og enkel forhåndsbestilling uten risiko.</p>
+          </div>
+          <a class="pill" href="#produkter">Forhåndsbestill ditt boblebad her</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop" id="produkter">
+    <div class="wrap">
+      <h2>Nyheter 2027</h2>
+      <p class="shop-lead">Levering februar og mars. Fri frakt når badet sendes.</p>
+      <div class="grid">
+        <a class="card" href="https://mspa.no/produkt/mspa-oslo-aero-200/">
+          <span class="chip">Levering feb/mars</span>
+          <img src="oslo.jpg" alt="Mspa Oslo Aero 200">
+          <h3>Mspa Oslo Aero 200 – NYHET 2027</h3>
+          <p class="price"><s>kr 29,995</s> <ins>kr 27,995</ins></p>
+          <span class="cart">Forhåndsbestill</span>
+        </a>
+        <a class="card" href="https://mspa.no/produkt/mspa-verona/">
+          <span class="chip">Levering feb/mars</span>
+          <img src="verona.jpg" alt="Mspa Verona">
+          <h3>Mspa Verona – NYHET 2027</h3>
+          <p class="price"><ins>kr 19,995</ins></p>
+          <span class="cart">Forhåndsbestill</span>
+        </a>
+        <a class="card" href="https://mspa.no/produkt/mspa-tuscany/">
+          <span class="chip">Levering feb/mars</span>
+          <img src="tuscany.jpg" alt="Mspa Tuscany">
+          <h3>Mspa Tuscany – NYHET 2027</h3>
+          <p class="price"><s>kr 17,995</s> <ins>kr 15,995</ins></p>
+          <span class="cart">Forhåndsbestill</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      var story = document.querySelector(".story");
+      var sticky = document.querySelector(".story-sticky");
+      var bar = document.querySelector(".bar");
+      var tabs = Array.prototype.slice.call(document.querySelectorAll(".seg"));
+      var icons = Array.prototype.slice.call(document.querySelectorAll(".ic"));
+      var articles = Array.prototype.slice.call(document.querySelectorAll(".step"));
+      var current = 0;
+      var holdIndex = null;
+      var holdTimer = 0;
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var narrow = window.matchMedia("(max-width: 860px)");
+
+      function setStep(index) {
+        index = Math.max(0, Math.min(articles.length - 1, index));
+        if (index === current) return;
+        current = index;
+        tabs.forEach(function (tab, i) {
+          var on = i === index;
+          tab.classList.toggle("is-current", on);
+          tab.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        icons.forEach(function (icon, i) {
+          icon.classList.toggle("is-current", i === index);
+        });
+        articles.forEach(function (article, i) {
+          article.classList.toggle("is-current", i === index);
+        });
+      }
+
+      function placeTimeline() {
+        if (reduced || narrow.matches) {
+          sticky.style.top = "";
+          return 0;
+        }
+        sticky.style.top = "0px";
+        return 0;
+      }
+
+      function scrollRange() {
+        var pin = placeTimeline();
+        var start = story.offsetTop - pin;
+        var end = story.offsetTop + story.offsetHeight - sticky.offsetHeight - pin;
+        if (end < start + 1) end = start + 1;
+        return { start: start, end: end };
+      }
+
+      function indexFromScroll() {
+        var range = scrollRange();
+        var total = range.end - range.start;
+        var y = Math.min(Math.max(window.scrollY - range.start, 0), total);
+        return Math.min(articles.length - 1, Math.floor((y / total) * articles.length));
+      }
+
+      function stepFromScroll() {
+        if (reduced || narrow.matches) return;
+        var index = indexFromScroll();
+        if (holdIndex !== null) {
+          if (index !== holdIndex) return;
+          holdIndex = null;
+          window.clearTimeout(holdTimer);
+        }
+        setStep(index);
+      }
+
+      function scrollToStep(index) {
+        if (reduced || narrow.matches) {
+          articles[index].scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+          return;
+        }
+        holdIndex = index;
+        window.clearTimeout(holdTimer);
+        holdTimer = window.setTimeout(function () {
+          holdIndex = null;
+          stepFromScroll();
+        }, 1400);
+        var range = scrollRange();
+        var top = range.start + (range.end - range.start) * ((index + 0.12) / articles.length);
+        window.scrollTo({ top: top, behavior: "smooth" });
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          var index = Number(tab.getAttribute("data-i"));
+          setStep(index);
+          scrollToStep(index);
+        });
+      });
+
+      icons.forEach(function (icon) {
+        icon.addEventListener("click", function () {
+          var index = Number(icon.getAttribute("data-i"));
+          setStep(index);
+          scrollToStep(index);
+        });
+      });
+
+      window.addEventListener("scroll", stepFromScroll, { passive: true });
+      window.addEventListener("resize", stepFromScroll);
+      narrow.addEventListener("change", stepFromScroll);
+      placeTimeline();
+      stepFromScroll();
+    }());
+  </script>
+</body>
+</html>
