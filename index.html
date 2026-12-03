@@ -133,11 +133,13 @@
     }
 
     .intro p {
-      max-width: 22em;
+      max-width: 40em;
       margin: 0;
       font-size: 20px;
       line-height: 1.35;
     }
+
+    .intro p span { display: block; }
 
     .story { height: 260vh; background: #fff; }
 
@@ -213,13 +215,13 @@
 
     .peak {
       position: absolute;
-      top: -12px;
+      bottom: -11px;
       left: 50%;
       width: 22px;
       height: 12px;
       transform: translateX(-50%);
       background: var(--c);
-      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
       opacity: 0;
     }
 
@@ -300,7 +302,7 @@
       stroke-linejoin: round;
     }
 
-    .steps { margin-top: 36px; }
+    .steps { margin-top: 56px; }
 
     .step { display: none; max-width: 38em; }
 
@@ -601,7 +603,7 @@
     <div class="story-sticky">
       <section class="intro">
         <div class="wrap">
-          <p>Forhåndsbestill ditt drømmebad i dag, velger du Klarna kan du betale først 30 dager etter at du mottar badet.</p>
+          <p><span>Forhåndsbestill ditt drømmebad i dag, velger du Klarna</span><span>kan du betale først 30 dager etter at du mottar badet.</span></p>
         </div>
       </section>
       <div class="band">
