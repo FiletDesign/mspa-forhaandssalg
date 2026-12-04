@@ -138,7 +138,7 @@
       text-underline-offset: 3px;
     }
 
-    .story { height: 260vh; background: #fff; }
+    .story { height: 150vh; background: #fff; }
 
     .story-sticky {
       position: sticky;
@@ -753,8 +753,13 @@
           sticky.style.top = "";
           return 0;
         }
-        sticky.style.top = "0px";
-        return 0;
+        var barMid = bar.offsetTop + bar.offsetHeight / 2;
+        var top = Math.round(window.innerHeight / 2 - barMid);
+        var maxTop = Math.max(16, window.innerHeight - sticky.offsetHeight - 16);
+        if (top < 16) top = 16;
+        if (top > maxTop) top = maxTop;
+        sticky.style.top = top + "px";
+        return top;
       }
 
       function scrollRange() {
@@ -769,7 +774,9 @@
         var range = scrollRange();
         var total = range.end - range.start;
         var y = Math.min(Math.max(window.scrollY - range.start, 0), total);
-        return Math.min(articles.length - 1, Math.floor((y / total) * articles.length));
+        var t = y / total;
+        if (t <= 0.06) return 0;
+        return Math.min(articles.length - 1, 1 + Math.floor(((t - 0.06) / 0.94) * (articles.length - 1)));
       }
 
       function stepFromScroll() {
